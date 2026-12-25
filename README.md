@@ -77,3 +77,20 @@ WhatsApp, busca sem acento e a integridade do catálogo (97 produtos, todos com 
 - `src/lib/catalog.ts`: leitura do banco com cache, atualizado na hora pelo painel
 - `src/app/(site)`: páginas públicas
 - `src/app/admin`: painel
+
+## Deploy
+
+Publicado no Vercel em [docigel-commercial-catalog-developm.vercel.app](https://docigel-commercial-catalog-developm.vercel.app).
+
+- Framework: Next.js (detectado automaticamente pelo Vercel).
+- Variáveis configuradas em produção: `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SECRET`, `WHATSAPP_NUMBER` e `SITE_URL`.
+- Sem um PostgreSQL conectado o site usa o catálogo local como reserva; pedidos e o painel `/admin` só persistem com banco ativo. Para ativar: aponte `DATABASE_URL` para um PostgreSQL, rode `npx drizzle-kit push` e refaça o deploy.
+- Todas as imagens de `public/` (produtos, linhas, clientes, marca e institucionais) foram restauradas a partir do catálogo oficial 2025 e do site docigel.com.br.
+
+## Testes
+
+```bash
+npm test        # Vitest: catálogo oficial e regras de comércio (48 testes)
+npm run lint
+npm run typecheck
+```
