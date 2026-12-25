@@ -27,3 +27,6 @@ yarn-error.log*
 *.tsbuildinfo
 # Next.js generated types
 next-env.d.ts
+
+.vercel
+.env*
