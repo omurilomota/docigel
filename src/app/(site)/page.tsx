@@ -98,10 +98,10 @@ export default async function HomePage() {
         </h2>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {categories.map((category) => (
-            <li key={category.slug} className="grid max-lg:last:odd:col-span-2">
+            <li key={category.slug} className="grid min-w-0 max-lg:last:odd:col-span-2">
               <IntentLink
                 href={`/catalogo?categoria=${category.slug}`}
-                className="group flex flex-col rounded-lg bg-surface p-3 transition-colors hover:bg-brand sm:p-5"
+                className="group flex min-w-0 flex-col rounded-lg bg-surface p-3 transition-colors hover:bg-brand sm:p-5"
               >
                 {category.imageUrl && (
                   <Image
