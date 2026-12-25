@@ -1,12 +1,13 @@
 {
-  "name": "nextjs-postgresql-template",
+  "name": "docigel-commercial-catalog-development",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "dotenv": "17.3.1",
@@ -30,5 +31,6 @@
     "postcss": "8.5.23",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3"
-  }
+  },
+  "description": "Catálogo comercial e pedidos pelo WhatsApp da Docigel — Next.js, PostgreSQL/Drizzle e painel administrativo."
 }
