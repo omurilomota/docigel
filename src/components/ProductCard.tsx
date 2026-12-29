@@ -1,4 +1,4 @@
-import { formatBRL, packLabel } from "@/lib/commerce";
+import { formatBRL, packLabel, productTitle } from "@/lib/commerce";
 import { PRICE_POLICY_LABELS, type Product } from "@/lib/types";
 import { AddToList } from "./AddToList";
 import { IntentLink } from "./IntentLink";
@@ -24,7 +24,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
     <article className="flex flex-col rounded-lg border border-line bg-white">
       <IntentLink href={`/catalogo/${product.slug}`} className="group flex grow flex-col rounded-t-lg">
         <div className="relative aspect-[4/3] rounded-t-[7px] bg-surface p-3">
-          <ProductImage src={product.imageUrl} alt="" eager={eager} />
+          <ProductImage src={product.imageUrl} alt={productTitle(product)} eager={eager} />
         </div>
         <div className="px-3 pt-3">
           <h3 className="text-[15px] leading-snug font-semibold text-ink group-hover:underline sm:text-base sm:leading-snug">

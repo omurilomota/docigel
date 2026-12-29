@@ -44,6 +44,7 @@ export function OrderReview({ products, whatsapp }: { products: Product[]; whats
   const draft = useBuyerDraft();
   const [showErrors, setShowErrors] = useState(false);
   const [sentMessage, setSentMessage] = useState<string | null>(null);
+  const [copyFailed, setCopyFailed] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // Preço, embalagem e disponibilidade vêm sempre do catálogo atual.
@@ -83,7 +84,11 @@ export function OrderReview({ products, whatsapp }: { products: Product[]; whats
         notes: draft.notes,
         items: items.map(({ slug, qty }) => ({ slug, qty })),
       }),
-    }).catch(() => undefined);
+    })
+      .then((response) => {
+        if (!response.ok) setCopyFailed(true);
+      })
+      .catch(() => setCopyFailed(true));
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -255,6 +260,11 @@ export function OrderReview({ products, whatsapp }: { products: Product[]; whats
               O pedido passa a valer depois que a equipe da Docigel confirmar preço, disponibilidade e
               prazo.
             </p>
+            {copyFailed && (
+              <p className="mt-2 text-sm font-medium text-[#8a4b00]">
+                Não foi possível guardar a cópia no painel agora; o pedido pelo WhatsApp continua valendo.
+              </p>
+            )}
             <button
               type="button"
               onClick={() => {

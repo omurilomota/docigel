@@ -12,11 +12,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       title: "Catálogo de produtos",
       description:
         "Todos os produtos Docigel com foto, peso, unidades por caixa e referência. Monte a lista e peça pelo WhatsApp.",
+      alternates: { canonical: "/catalogo" },
     };
   }
   return {
     title: category.name,
     description: `${category.name} Docigel para revenda: ${category.description ?? "veja os produtos"}.`,
+    alternates: { canonical: `/catalogo?categoria=${category.slug}` },
   };
 }
 

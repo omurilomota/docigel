@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: `${title} para revenda. ${packLabel(product)}. Peça pelo WhatsApp da Docigel.`,
+    alternates: { canonical: `/catalogo/${product.slug}` },
     openGraph: product.imageUrl ? { title, images: [product.imageUrl] } : undefined,
+    twitter: product.imageUrl ? { card: "summary_large_image", title, images: [product.imageUrl] } : undefined,
   };
 }
 

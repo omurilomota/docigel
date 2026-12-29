@@ -9,6 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Contato",
   description: "WhatsApp, e-mail e endereço da Docigel em Junqueirópolis/SP, e dúvidas sobre revenda.",
+  alternates: { canonical: "/contato" },
 };
 
 export default async function ContactPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { company, regions } from "@/data/empresa";
 import { getCatalog, getSettings } from "@/lib/catalog";
 import { toWhatsAppNumber } from "@/lib/commerce";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export const revalidate = 300;
 

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "A empresa",
   description:
     "A história da Docigel, distribuidora de doces de Junqueirópolis/SP que atende o varejo do interior paulista desde 1980.",
+  alternates: { canonical: "/sobre" },
 };
 
 export default function AboutPage() {

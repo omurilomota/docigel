@@ -1,0 +1,6 @@
+.env
+.env.*
+.workbuddy-ai
+.next
+node_modules
+tsconfig.tsbuildinfo

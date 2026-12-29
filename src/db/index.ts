@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
@@ -18,6 +19,9 @@ export const pool =
     // Banco fora do ar não pode segurar a página: o catálogo tem reserva local.
     connectionTimeoutMillis: 4000,
   });
+
+// Em funções da Vercel, encerra conexões ociosas do pool entre invocações.
+attachDatabasePool(pool);
 
 if (process.env.NODE_ENV !== "production") {
   globalForDb.__arenaNextJsPostgresqlPool = pool;

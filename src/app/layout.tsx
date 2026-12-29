@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     template: "%s | Docigel",
   },
   description,
+  applicationName: "Docigel",
   openGraph: { siteName: "Docigel", type: "website", locale: "pt_BR", description },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#252654" };

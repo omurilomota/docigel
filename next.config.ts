@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Por padrão o Next manda o navegador conferir cada imagem a cada visita.
-    return ["produtos", "linhas", "fotos", "marca", "clientes"].map((folder) => ({
+    const images = ["produtos", "linhas", "fotos", "marca", "clientes"].map((folder) => ({
       source: `/${folder}/:path*`,
       headers: [
         {
@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
         },
       ],
     }));
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      ...images,
+    ];
   },
 };
 
